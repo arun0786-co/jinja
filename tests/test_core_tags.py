@@ -481,7 +481,8 @@ class TestSet:
         with pytest.raises(TemplateSyntaxError):
             env_trim.from_string("{% set foo['bar'] = 1 %}")
         tmpl = env_trim.from_string("{% set foo.bar = 1 %}")
-        exc_info = pytest.raises(TemplateRuntimeError, tmpl.render, foo={})
+        with pytest.raises(TemplateRuntimeError) as exc_info:
+            tmpl.render(foo={})
         assert "non-namespace object" in exc_info.value.message
 
     def test_namespace_redefined(self, env_trim):
