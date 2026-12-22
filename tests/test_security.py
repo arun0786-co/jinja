@@ -47,11 +47,8 @@ class TestSandbox:
         assert env.from_string("{{ foo.__class__ }}").render(foo=42) == ""
         assert env.from_string("{{ foo.func_code }}").render(foo=lambda: None) == ""
         # security error comes from __class__ already.
-        pytest.raises(
-            SecurityError,
-            env.from_string("{{ foo.__class__.__subclasses__() }}").render,
-            foo=42,
-        )
+        with pytest.raises(SecurityError):
+            env.from_string("{{ foo.__class__.__subclasses__() }}").render(foo=42)
 
     def test_immutable_environment(self, env):
         env = ImmutableSandboxedEnvironment()
