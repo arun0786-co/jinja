@@ -365,12 +365,11 @@ class TestMacros:
         assert tmpl.render() == "||c|d|a||c|d|a|b|c|d|1|2|3|d"
 
     def test_arguments_defaults_nonsense(self, env_trim):
-        pytest.raises(
-            TemplateSyntaxError,
-            env_trim.from_string,
-            """\
+        with pytest.raises(TemplateSyntaxError):
+            env_trim.from_string(
+                """\
 {% macro m(a, b=1, c) %}a={{ a }}, b={{ b }}, c={{ c }}{% endmacro %}""",
-        )
+            )
 
     def test_caller_defaults_nonsense(self, env_trim):
         pytest.raises(
