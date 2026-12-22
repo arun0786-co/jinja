@@ -528,11 +528,8 @@ class TestNewstyleInternationalization:
             "pluralize count %}{{ count }} items{% endtrans %}"
         )
         assert tmpl.render() == "2 items"
-        pytest.raises(
-            TemplateAssertionError,
-            i18n_env.from_string,
-            "{% trans foo %}...{% pluralize bar %}...{% endtrans %}",
-        )
+        with pytest.raises(TemplateAssertionError):
+            i18n_env.from_string("{% trans foo %}...{% pluralize bar %}...{% endtrans %}")
 
     def test_trans_stringformatting(self):
         tmpl = newstyle_i18n_env.get_template("stringformat.html")
