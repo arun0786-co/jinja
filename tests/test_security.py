@@ -63,16 +63,10 @@ class TestSandbox:
 
     def test_restricted(self, env):
         env = SandboxedEnvironment()
-        pytest.raises(
-            TemplateSyntaxError,
-            env.from_string,
-            "{% for item.attribute in seq %}...{% endfor %}",
-        )
-        pytest.raises(
-            TemplateSyntaxError,
-            env.from_string,
-            "{% for foo, bar.baz in seq %}...{% endfor %}",
-        )
+        with pytest.raises(TemplateSyntaxError):
+            env.from_string("{% for item.attribute in seq %}...{% endfor %}")
+        with pytest.raises(TemplateSyntaxError):
+            env.from_string("{% for foo, bar.baz in seq %}...{% endfor %}")
 
     def test_template_data(self, env):
         env = Environment(autoescape=True)
