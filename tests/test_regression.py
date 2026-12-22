@@ -242,11 +242,12 @@ class TestBug:
         ]
 
     def test_empty_if_condition_fails(self, env):
-        pytest.raises(TemplateSyntaxError, Template, "{% if %}....{% endif %}")
-        pytest.raises(
-            TemplateSyntaxError, Template, "{% if foo %}...{% elif %}...{% endif %}"
-        )
-        pytest.raises(TemplateSyntaxError, Template, "{% for x in %}..{% endfor %}")
+        with pytest.raises(TemplateSyntaxError):
+            Template("{% if %}....{% endif %}")
+        with pytest.raises(TemplateSyntaxError):
+            Template("{% if foo %}...{% elif %}...{% endif %}")
+        with pytest.raises(TemplateSyntaxError):
+            Template("{% for x in %}..{% endfor %}")
 
     def test_recursive_loop_compile(self, env):
         Template(
