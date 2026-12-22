@@ -222,9 +222,8 @@ class TestForLoop:
         assert tmpl.render() == "[1:0][2:2][3:4][4:6][5:8]"
 
     def test_loop_unassignable(self, env):
-        pytest.raises(
-            TemplateSyntaxError, env.from_string, "{% for loop in seq %}...{% endfor %}"
-        )
+        with pytest.raises(TemplateSyntaxError):
+            env.from_string("{% for loop in seq %}...{% endfor %}")
 
     def test_scoped_special_var(self, env):
         t = env.from_string(
