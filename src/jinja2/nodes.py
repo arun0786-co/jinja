@@ -265,8 +265,8 @@ class Node(metaclass=NodeType):
                 value = getattr(node, field)
                 if isinstance(value, list):
                     buf.append("[")
-                    for idx, item in enumerate(value):
-                        if idx:
+                    for i, item in enumerate(value):
+                        if i:
                             buf.append(", ")
                         _dump(item)
                     buf.append("]")
