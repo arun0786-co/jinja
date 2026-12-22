@@ -450,7 +450,8 @@ class TestSyntax:
         assert tmpl.render() == "<>"
 
         tmpl = env.from_string("<{{ (1 if false).bar }}>")
-        pytest.raises(UndefinedError, tmpl.render)
+        with pytest.raises(UndefinedError):
+            tmpl.render()
 
     def test_filter_priority(self, env):
         tmpl = env.from_string('{{ "foo"|upper + "bar"|upper }}')
