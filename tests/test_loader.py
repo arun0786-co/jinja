@@ -30,7 +30,8 @@ class TestLoaders:
         env = Environment(loader=package_loader)
         tmpl = env.get_template("test.html")
         assert tmpl.render().strip() == "BAR"
-        pytest.raises(TemplateNotFound, env.get_template, "missing.html")
+        with pytest.raises(TemplateNotFound):
+            env.get_template("missing.html")
 
     def test_filesystem_loader_overlapping_names(self, filesystem_loader):
         t2_dir = Path(filesystem_loader.searchpath[0]) / ".." / "templates2"
