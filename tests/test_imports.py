@@ -139,7 +139,9 @@ class TestIncludes:
         assert t.render(foo=42) == ""
 
         t = test_env.from_string('{% include ["missing", "missing2"] %}')
-        pytest.raises(TemplateNotFound, t.render)
+        with pytest.raises(TemplateNotFound):
+            t.render()
+
         with pytest.raises(TemplatesNotFound) as e:
             t.render()
 
