@@ -558,7 +558,8 @@ class TestSyntax:
         constass1 = """{% set true = 42 %}"""
         constass2 = """{% for none in seq %}{% endfor %}"""
         for tmpl in constass1, constass2:
-            pytest.raises(TemplateSyntaxError, env.from_string, tmpl)
+            with pytest.raises(TemplateSyntaxError):
+                env.from_string(tmpl)
 
     def test_localset(self, env):
         tmpl = env.from_string(
