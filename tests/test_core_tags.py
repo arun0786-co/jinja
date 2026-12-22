@@ -201,7 +201,8 @@ class TestForLoop:
             """{% for item in [1] if loop.index
                                       == 0 %}...{% endfor %}"""
         )
-        pytest.raises(UndefinedError, tmpl.render)
+        with pytest.raises(UndefinedError):
+            tmpl.render()
         tmpl = env.from_string(
             """{% for item in [] %}...{% else
             %}{{ loop }}{% endfor %}"""
