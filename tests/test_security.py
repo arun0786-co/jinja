@@ -37,9 +37,8 @@ class PublicStuff:
 class TestSandbox:
     def test_unsafe(self, env):
         env = SandboxedEnvironment()
-        pytest.raises(
-            SecurityError, env.from_string("{{ foo.foo() }}").render, foo=PrivateStuff()
-        )
+        with pytest.raises(SecurityError):
+            env.from_string("{{ foo.foo() }}").render(foo=PrivateStuff())
         assert env.from_string("{{ foo.bar() }}").render(foo=PrivateStuff()) == "23"
 
         pytest.raises(
