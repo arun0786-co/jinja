@@ -478,9 +478,8 @@ class TestSet:
         assert tmpl.render(test="<unsafe>") == "foo: <em>&lt;unsafe&gt;</em>"
 
     def test_set_invalid(self, env_trim):
-        pytest.raises(
-            TemplateSyntaxError, env_trim.from_string, "{% set foo['bar'] = 1 %}"
-        )
+        with pytest.raises(TemplateSyntaxError):
+            env_trim.from_string("{% set foo['bar'] = 1 %}")
         tmpl = env_trim.from_string("{% set foo.bar = 1 %}")
         exc_info = pytest.raises(TemplateRuntimeError, tmpl.render, foo={})
         assert "non-namespace object" in exc_info.value.message
