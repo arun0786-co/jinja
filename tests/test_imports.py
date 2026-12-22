@@ -165,7 +165,8 @@ class TestIncludes:
 
     def test_include_ignoring_missing(self, test_env):
         t = test_env.from_string('{% include "missing" %}')
-        pytest.raises(TemplateNotFound, t.render)
+        with pytest.raises(TemplateNotFound):
+            t.render()
         for extra in "", "with context", "without context":
             t = test_env.from_string(
                 '{% include "missing" ignore missing ' + extra + " %}"
