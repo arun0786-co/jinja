@@ -17,7 +17,8 @@ class TestByteCodeCache:
     def test_simple(self, env):
         tmpl = env.get_template("test.html")
         assert tmpl.render().strip() == "BAR"
-        pytest.raises(TemplateNotFound, env.get_template, "missing.html")
+        with pytest.raises(TemplateNotFound):
+            env.get_template("missing.html")
 
 
 class MockMemcached:
