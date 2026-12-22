@@ -373,15 +373,19 @@ class TestUndefined:
 
     def test_strict_undefined(self):
         env = Environment(undefined=StrictUndefined)
-        pytest.raises(UndefinedError, env.from_string("{{ missing }}").render)
-        pytest.raises(UndefinedError, env.from_string("{{ missing.attribute }}").render)
-        pytest.raises(UndefinedError, env.from_string("{{ missing|list }}").render)
-        pytest.raises(UndefinedError, env.from_string("{{ 'foo' in missing }}").render)
+        with pytest.raises(UndefinedError):
+            env.from_string("{{ missing }}").render()
+        with pytest.raises(UndefinedError):
+            env.from_string("{{ missing.attribute }}").render()
+        with pytest.raises(UndefinedError):
+            env.from_string("{{ missing|list }}").render()
+        with pytest.raises(UndefinedError):
+            env.from_string("{{ 'foo' in missing }}").render()
         assert env.from_string("{{ missing is not defined }}").render() == "True"
-        pytest.raises(
-            UndefinedError, env.from_string("{{ foo.missing }}").render, foo=42
-        )
-        pytest.raises(UndefinedError, env.from_string("{{ not missing }}").render)
+        with pytest.raises(UndefinedError):
+            env.from_string("{{ foo.missing }}").render(foo=42)
+        with pytest.raises(UndefinedError):
+            env.from_string("{{ not missing }}").render()
         assert (
             env.from_string('{{ missing|default("default", true) }}').render()
             == "default"
@@ -390,7 +394,8 @@ class TestUndefined:
 
     def test_indexing_gives_undefined(self):
         t = Template("{{ var[42].foo }}")
-        pytest.raises(UndefinedError, t.render, var=0)
+        with pytest.raises(UndefinedError):
+            t.render(var=0)
 
     def test_none_gives_proper_error(self):
         with pytest.raises(UndefinedError, match="'None' has no attribute 'split'"):
