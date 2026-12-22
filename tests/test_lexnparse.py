@@ -501,9 +501,8 @@ class TestSyntax:
 
     def test_block_end_name(self, env):
         env.from_string("{% block foo %}...{% endblock foo %}")
-        pytest.raises(
-            TemplateSyntaxError, env.from_string, "{% block x %}{% endblock y %}"
-        )
+        with pytest.raises(TemplateSyntaxError):
+            env.from_string("{% block x %}{% endblock y %}")
 
     def test_constant_casing(self, env):
         for const in True, False, None:
