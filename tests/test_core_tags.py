@@ -372,13 +372,12 @@ class TestMacros:
             )
 
     def test_caller_defaults_nonsense(self, env_trim):
-        pytest.raises(
-            TemplateSyntaxError,
-            env_trim.from_string,
-            """\
+        with pytest.raises(TemplateSyntaxError):
+            env_trim.from_string(
+                """\
 {% macro a() %}{{ caller() }}{% endmacro %}
 {% call(x, y=1, z) a() %}{% endcall %}""",
-        )
+            )
 
     def test_varargs(self, env_trim):
         tmpl = env_trim.from_string(
