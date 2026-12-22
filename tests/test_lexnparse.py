@@ -160,7 +160,8 @@ class TestLexer:
             # valid for version being tested, shouldn't raise
             env.from_string(t)
         else:
-            pytest.raises(TemplateSyntaxError, env.from_string, t)
+            with pytest.raises(TemplateSyntaxError):
+                env.from_string(t)
 
     def test_lineno_with_strip(self, env):
         tokens = env.lex(
