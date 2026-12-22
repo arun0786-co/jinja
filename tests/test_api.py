@@ -261,7 +261,8 @@ class TestUndefined:
         t = Template("A{{ test() }}B")
         assert t.render(test=test) == "AB"
         t = Template("A{{ test().missingattribute }}B")
-        pytest.raises(UndefinedError, t.render, test=test)
+        with pytest.raises(UndefinedError):
+            t.render(test=test)
 
     def test_undefined_and_special_attributes(self):
         with pytest.raises(AttributeError):
