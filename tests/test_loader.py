@@ -23,7 +23,8 @@ class TestLoaders:
         env = Environment(loader=dict_loader)
         tmpl = env.get_template("justdict.html")
         assert tmpl.render().strip() == "FOO"
-        pytest.raises(TemplateNotFound, env.get_template, "missing.html")
+        with pytest.raises(TemplateNotFound):
+            env.get_template("missing.html")
 
     def test_package_loader(self, package_loader):
         env = Environment(loader=package_loader)
