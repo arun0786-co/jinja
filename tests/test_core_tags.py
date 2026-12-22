@@ -106,7 +106,8 @@ class TestForLoop:
 
     def test_noniter(self, env):
         tmpl = env.from_string("{% for item in none %}...{% endfor %}")
-        pytest.raises(TypeError, tmpl.render)
+        with pytest.raises(TypeError):
+            tmpl.render()
 
     def test_recursive(self, env):
         tmpl = env.from_string(
