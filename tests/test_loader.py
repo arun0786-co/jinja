@@ -118,7 +118,8 @@ class TestLoaders:
     def test_split_template_path(self):
         assert split_template_path("foo/bar") == ["foo", "bar"]
         assert split_template_path("./foo/bar") == ["foo", "bar"]
-        pytest.raises(TemplateNotFound, split_template_path, "../foo")
+        with pytest.raises(TemplateNotFound):
+            split_template_path("../foo")
 
 
 class TestFileSystemLoader:
