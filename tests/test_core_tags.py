@@ -487,7 +487,8 @@ class TestSet:
 
     def test_namespace_redefined(self, env_trim):
         tmpl = env_trim.from_string("{% set ns = namespace() %}{% set ns.bar = 'hi' %}")
-        exc_info = pytest.raises(TemplateRuntimeError, tmpl.render, namespace=dict)
+        with pytest.raises(TemplateRuntimeError) as exc_info:
+            tmpl.render(namespace=dict)
         assert "non-namespace object" in exc_info.value.message
 
     def test_namespace(self, env_trim):
