@@ -64,7 +64,8 @@ class TestLoaders:
         assert tmpl.render().strip() == "BAR"
         tmpl = env.get_template("b/justdict.html")
         assert tmpl.render().strip() == "FOO"
-        pytest.raises(TemplateNotFound, env.get_template, "missing")
+        with pytest.raises(TemplateNotFound):
+            env.get_template("missing")
 
     def test_caching(self):
         changed = False
