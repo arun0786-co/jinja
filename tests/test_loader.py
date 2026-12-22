@@ -48,13 +48,15 @@ class TestLoaders:
         assert tmpl.render().strip() == "FOO"
         tmpl = env.get_template("test.html")
         assert tmpl.render().strip() == "BAR"
-        pytest.raises(TemplateNotFound, env.get_template, "missing.html")
+        with pytest.raises(TemplateNotFound):
+            env.get_template("missing.html")
 
     def test_function_loader(self, function_loader):
         env = Environment(loader=function_loader)
         tmpl = env.get_template("justfunction.html")
         assert tmpl.render().strip() == "FOO"
-        pytest.raises(TemplateNotFound, env.get_template, "missing.html")
+        with pytest.raises(TemplateNotFound):
+            env.get_template("missing.html")
 
     def test_prefix_loader(self, prefix_loader):
         env = Environment(loader=prefix_loader)
@@ -127,7 +129,8 @@ class TestFileSystemLoader:
         assert tmpl.render().strip() == "BAR"
         tmpl = env.get_template("foo/test.html")
         assert tmpl.render().strip() == "FOO"
-        pytest.raises(TemplateNotFound, env.get_template, "missing.html")
+        with pytest.raises(TemplateNotFound):
+            env.get_template("missing.html")
 
     def test_searchpath_as_str(self):
         filesystem_loader = loaders.FileSystemLoader(str(self.searchpath))
