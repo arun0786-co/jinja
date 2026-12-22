@@ -89,7 +89,8 @@ class TestSandbox:
     def test_attr_filter(self, env):
         env = SandboxedEnvironment()
         tmpl = env.from_string('{{ cls|attr("__subclasses__")() }}')
-        pytest.raises(SecurityError, tmpl.render, cls=int)
+        with pytest.raises(SecurityError):
+                tmpl.render(cls=int)
 
     def test_binary_operator_intercepting(self, env):
         def disable_op(left, right):
