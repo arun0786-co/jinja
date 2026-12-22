@@ -513,9 +513,8 @@ class TestSyntax:
             assert tmpl.render() == f"{const}|{const}|"
 
     def test_test_chaining(self, env):
-        pytest.raises(
-            TemplateSyntaxError, env.from_string, "{{ foo is string is sequence }}"
-        )
+        with pytest.raises(TemplateSyntaxError):
+            env.from_string("{{ foo is string is sequence }}")
         assert env.from_string("{{ 42 is string or 42 is number }}").render() == "True"
 
     def test_string_concatenation(self, env):
