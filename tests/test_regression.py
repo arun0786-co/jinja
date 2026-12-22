@@ -142,11 +142,10 @@ class TestBug:
 
     def test_weird_inline_comment(self, env):
         env = Environment(line_statement_prefix="%")
-        pytest.raises(
-            TemplateSyntaxError,
-            env.from_string,
-            "% for item in seq {# missing #}\n...% endfor",
-        )
+        with pytest.raises(TemplateSyntaxError):
+            env.from_string(
+                "% for item in seq {# missing #}\n...% endfor",
+            )
 
     def test_old_macro_loop_scoping_bug(self, env):
         tmpl = env.from_string(
